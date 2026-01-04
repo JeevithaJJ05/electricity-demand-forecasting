@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Demands ⚡</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+        }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar {
+            float: left;
+            width: 20%;
+            height: 100vh;
+            background: linear-gradient(180deg, #021025, #021025);
+            color: white;
+            padding: 15px;
+        }
+
+        .sidebar h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: white;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e7f1ff;
+        }
+
+        /* ================= CONTENT ================= */
+        .content {
+            margin-left: 22%;
+            padding: 20px;
+        }
+
+        /* ========== OPENING TITLE BOX ========== */
+        .opening-box {
+            height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid #000;
+            margin: 20px;
+            border-radius: 8px;
+        }
+
+        .opening-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 96px;
+            font-weight: 700;
+            color: #0d4aa5;
+            line-height: 1.1;
+        }
+
+        .opening-text .line2 {
+            margin-left: 140px;
+            color: #06295e;
+        }
+
+        /* ========== DASHBOARD TITLE ========== */
+        .title-box {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #408dc4, #e469b3);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .title-box h1 {
+            font-size: 42px;
+            color: #290251;
+            margin: 0;
+        }
+
+        .title-box h3 {
+            font-weight: normal;
+            color: #111;
+            margin-top: 10px;
+        }
+
+        img {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+
+        /* ========== C5 SIDE-BY-SIDE LAYOUT ========== */
+        .pattern-row {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .pattern-card {
+            flex: 1;
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .pattern-card img {
+            width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+    <h3>Components</h3>
+    <form method="get">
+        <button name="action" value="data">📊 Data Quality</button>
+        <button name="action" value="demand">📈 Demand Trend</button>
+        <button name="action" value="pattern">⏰ Patterns</button>
+        <button name="action" value="anomaly">🚨 Anomalies</button>
+        <button name="action" value="baseline">📉 Baseline Forecast</button>
+        <button name="action" value="ml">🤖 ML Forecast</button>
+    </form>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+
+    <!-- OPENING SCREEN -->
+    {% if not action %}
+    <div class="opening-box">
+        <div class="opening-text">
+            Electricity
+            <div class="line2">Demands⚡</div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- DASHBOARD HEADER -->
+    {% if action %}
+    <div class="title-box">
+        <h1>⚡ Electricity Demand Analysis</h1>
+        <h3>Smart Grid • Time Series Analysis • Forecasting</h3>
+    </div>
+    {% endif %}
+
+    <!-- ================= C1–C2 ================= -->
+    {% if missing %}
+    <h2>Data Quality Analysis</h2>
+    <p><b>Missing Values:</b> {{ missing }}</p>
+    <p><b>Duplicate Rows:</b> {{ duplicates }}</p>
+    {% endif %}
+
+    <!-- ================= C4 ================= -->
+    {% if show_c4 %}
+    <h2>Electricity Demand Over Time</h2>
+    <img src="/static/c4.png" width="700">
+    {% endif %}
+
+    <!-- ================= C5 ================= -->
+    {% if show_c5 %}
+    <h2>Temporal Demand Patterns</h2>
+
+    <div class="pattern-row">
+
+        <div class="pattern-card">
+            <h3>Hourly Average Demand</h3>
+            <img src="/static/c5_hour.png">
+        </div>
+
+        <div class="pattern-card">
+            <h3>Demand Heatmap (Hour vs Day)</h3>
+            <p title="Darker colors indicate higher demand. Rows = hours, columns = days.">
+                🛈 Hover here to understand the heatmap
+            </p>
+            <img src="/static/c5_heatmap.png">
+        </div>
+
+    </div>
+    {% endif %}
+
+    <!-- ================= C6 ================= -->
+    {% if show_c6 %}
+    <h2>Anomaly Detection</h2>
+    <img src="/static/c6.png" width="700">
+    {% endif %}
+
+    <!-- ================= C7 ================= -->
+    {% if show_c7 %}
+    <h2>Baseline Forecast</h2>
+    <img src="/static/c7.png" width="700">
+    <p><b>MAE:</b> {{ mae }}</p>
+    {% endif %}
+
+    <!-- ================= C8 ================= -->
+    {% if show_c8 %}
+    <h2>Machine Learning Forecast</h2>
+    <img src="/static/c8.png" width="700">
+    <p><b>MAE:</b> {{ mae }}</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+

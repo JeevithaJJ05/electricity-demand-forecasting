@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dataset Preview</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f8fafc; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #444; padding: 6px; text-align: center; }
+        th { background: #021025; color: white; }
+        .btn {
+            padding: 12px 20px;
+            background: #021025;
+            color: rgb(251, 240, 240);
+            border: 2px solid #050b15;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Dataset Preview</h1>
+<p><b>Total Rows:</b> {{ rows }} | <b>Total Columns:</b> {{ columns }}</p>
+
+<div style="overflow-x:auto; max-height:350px;">
+    {{ table|safe }}
+</div>
+
+<br><br>
+
+<form action="/dashboard/">
+    <button class="btn">Analysed Data</button>
+</form>
+
+</body>
+</html>
